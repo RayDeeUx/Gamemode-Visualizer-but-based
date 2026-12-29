@@ -24,8 +24,13 @@ class $modify(UwUPauseLayer, PauseLayer) {
     void onVisualizeGamemodes(CCObject* sender) {
         Variables::updateSettings();
         if (!PlayLayer::get() || !PlayLayer::get()->m_level || !Variables::enabled) return;
-        if (!PlayLayer::get()->m_level->m_levelString.empty()) GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
-        else Notification::create("Level string is empty, no visualization available!")->show();
+        if (!PlayLayer::get()->m_level->m_levelString.empty()) {
+            GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
+        } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
+            GamemodeVisualizerPopup::create(LevelTools::getLevel(PlayLayer::get()->m_level->m_levelID.value(), false))->show();
+        } else {
+            GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
+        }
     }
 };
 
@@ -48,9 +53,14 @@ class $modify(UwUInfoLayer, LevelInfoLayer) {
 
     void onVisualizeGamemodes(CCObject* sender) {
         Variables::updateSettings();
-        if (!Variables::enabled) return;
-        if (!m_level->m_levelString.empty()) GamemodeVisualizerPopup::create(m_level)->show();
-        else Notification::create("Level string is empty, no visualization available!")->show();
+        if (!Variables::enabled || !m_level) return;
+        if (!m_level->m_levelString.empty()) {
+            GamemodeVisualizerPopup::create(m_level)->show();
+        } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
+            GamemodeVisualizerPopup::create(LevelTools::getLevel(m_level->m_levelID.value(), false))->show();
+        } else {
+            GamemodeVisualizerPopup::create(m_level)->show();
+        }
     }
 };
 
@@ -73,8 +83,13 @@ class $modify(EditUwULayer, EditLevelLayer) {
 
     void onVisualizeGamemodes(CCObject* sender) {
         Variables::updateSettings();
-        if (!Variables::enabled) return;
-        if (!m_level->m_levelString.empty()) GamemodeVisualizerPopup::create(m_level)->show();
-        else Notification::create("Level string is empty, no visualization available!")->show();
+        if (!Variables::enabled || !m_level) return;
+        if (!m_level->m_levelString.empty()) {
+            GamemodeVisualizerPopup::create(m_level)->show();
+        } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
+            GamemodeVisualizerPopup::create(LevelTools::getLevel(m_level->m_levelID.value(), false))->show();
+        } else {
+            GamemodeVisualizerPopup::create(m_level)->show();
+        }
     }
 };
