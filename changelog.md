@@ -1,3 +1,9 @@
+## v1.1.4
+- **Properly fix** the crash caused by attempting to run the popup on main levels or levels with empty level strings
+
+## v1.1.3
+- *[not applicable to this version]*
+
 ## v1.1.2
 - **Ported** to Geode v5 / GD 2.2081 (ery)
 
