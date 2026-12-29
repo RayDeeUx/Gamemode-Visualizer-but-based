@@ -10,7 +10,7 @@ class $modify(UwUPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();Variables::updateSettings();
         if (!PlayLayer::get() || !PlayLayer::get()->m_level || PlayLayer::get()->m_level->isPlatformer() || !Variables::enabled) return;
-        if (auto menu = this->getChildByID("left-button-menu")) {
+        if (auto menu = this->getChildByIDRecursive("left-button-menu")) {
             auto button = CCMenuItemSpriteExtra::create(
                 CircleButtonSprite::create(CCSprite::create("button.png"_spr), 
                 CircleBaseColor::Green, CircleBaseSize::Tiny), 

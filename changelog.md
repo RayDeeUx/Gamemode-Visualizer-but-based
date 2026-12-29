@@ -1,3 +1,6 @@
+## v1.1.3
+- **Ported** to Geode v6 / GD 2.2091 (ery)
+
 ## v1.1.2
 - **Ported** to Geode v5 / GD 2.2081 (ery)
 
