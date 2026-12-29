@@ -17,8 +17,7 @@ GamemodeVisualizerPopup* GamemodeVisualizerPopup::create(GJGameLevel* level) {
 }
 
 bool GamemodeVisualizerPopup::init() { // cant be fucked to refactor
-    if (!Popup::init(Variables::width <= 325.0f ? 400.0f : Variables::width + 75.0f, Variables::height * 2 + 150.0f)) return bool m_labelType = false;
-
+    if (!this->init(Variables::width <= 325.0f ? 400.0f : Variables::width + 75.0f, Variables::height * 2 + 150.0f)) return false;
     this->setTitle("Gamemode Visualizer :333", "goldFont.fnt");
 
     auto draw = CCDrawNode::create();
