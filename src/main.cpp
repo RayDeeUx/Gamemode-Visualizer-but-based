@@ -8,7 +8,8 @@ using namespace geode::prelude;
 
 class $modify(UwUPauseLayer, PauseLayer) {
     void customSetup() {
-        PauseLayer::customSetup();Variables::updateSettings();
+        PauseLayer::customSetup();
+        Variables::updateSettings();
         if (!PlayLayer::get() || !PlayLayer::get()->m_level || PlayLayer::get()->m_level->isPlatformer() || !Variables::enabled) return;
         if (auto menu = this->getChildByIDRecursive("left-button-menu")) {
             auto button = CCMenuItemSpriteExtra::create(
@@ -29,7 +30,7 @@ class $modify(UwUPauseLayer, PauseLayer) {
         } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
             GamemodeVisualizerPopup::create(LevelTools::getLevel(PlayLayer::get()->m_level->m_levelID.value(), false))->show();
         } else {
-            GamemodeVisualizerPopup::create(PlayLayer::get()->m_level)->show();
+            Notification::create("Level string is empty. No visualization available!")->show();
         }
     }
 };
@@ -59,7 +60,7 @@ class $modify(UwUInfoLayer, LevelInfoLayer) {
         } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
             GamemodeVisualizerPopup::create(LevelTools::getLevel(m_level->m_levelID.value(), false))->show();
         } else {
-            GamemodeVisualizerPopup::create(m_level)->show();
+            Notification::create("Level string is empty. No visualization available!")->show();
         }
     }
 };
@@ -89,7 +90,7 @@ class $modify(EditUwULayer, EditLevelLayer) {
         } else if (PlayLayer::get()->m_level->m_levelType == GJLevelType::Main) {
             GamemodeVisualizerPopup::create(LevelTools::getLevel(m_level->m_levelID.value(), false))->show();
         } else {
-            GamemodeVisualizerPopup::create(m_level)->show();
+            Notification::create("Level string is empty. No visualization available!")->show();
         }
     }
 };
