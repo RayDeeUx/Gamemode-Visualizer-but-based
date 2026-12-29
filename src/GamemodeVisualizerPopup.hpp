@@ -2,7 +2,7 @@
 
 struct DrawSegmentStruct;
 
-class GamemodeVisualizerPopup : public geode::Popup<> {
+class GamemodeVisualizerPopup : public geode::Popup {
 private:
     GJGameLevel* m_level;
 
@@ -27,7 +27,7 @@ private:
     
 public:
     static GamemodeVisualizerPopup* create(GJGameLevel* level);
-    bool setup() override;
+    bool init() override;
 
     void drawVisualizer();
 };

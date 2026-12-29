@@ -8,7 +8,7 @@ using namespace geode::prelude;
 GamemodeVisualizerPopup* GamemodeVisualizerPopup::create(GJGameLevel* level) { 
     auto ret = new GamemodeVisualizerPopup();
     ret->m_level = level;
-    if (ret->initAnchored(Variables::width <= 325.0f ? 400.0f : Variables::width + 75.0f, Variables::height * 2 + 150.0f)) {
+    if (ret->init()) {
         ret->autorelease();
         return ret;
     }
@@ -16,7 +16,9 @@ GamemodeVisualizerPopup* GamemodeVisualizerPopup::create(GJGameLevel* level) {
     return nullptr;
 }
 
-bool GamemodeVisualizerPopup::setup() { // cant be fucked to refactor
+bool GamemodeVisualizerPopup::init() { // cant be fucked to refactor
+    if (!Popup::init(Variables::width <= 325.0f ? 400.0f : Variables::width + 75.0f, Variables::height * 2 + 150.0f)) return bool m_labelType = false;
+
     this->setTitle("Gamemode Visualizer :333", "goldFont.fnt");
 
     auto draw = CCDrawNode::create();
