@@ -59,10 +59,10 @@ class $modify(EditUwULayer, EditLevelLayer) {
         if (!EditLevelLayer::init(p0)) return false;
         Variables::updateSettings();
         if (m_level->isPlatformer() || !Variables::enabled) return true;
-        if (auto menu = this->getChildByID("folder-menu")) {
+        if (auto menu = this->getChildByID("level-actions-menu")) {
             auto button = CCMenuItemSpriteExtra::create(
                 CircleButtonSprite::create(CCSprite::create("button.png"_spr),
-                CircleBaseColor::Green, CircleBaseSize::Medium),
+                CircleBaseColor::Green, CircleBaseSize::Tiny),
                 this, menu_selector(EditUwULayer::onVisualizeGamemodes)
             );
             menu->addChild(button);
