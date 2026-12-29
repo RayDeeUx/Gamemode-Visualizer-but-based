@@ -48,8 +48,8 @@ jobs:
           # export-symbols: true
           # export-pdb: true
           combine: true
-          sdk: v5.11.2
-          cli: v3.9.0
+          sdk: 5.11.2
+          cli: 3.9.0
           bindings-url: "https://codeberg.org"
           bindings: RayDeeUx/geode-sdk-bindings
           bindings-ref: "073aea4ccb72fcc8b15d181072461556682b8bf4"
