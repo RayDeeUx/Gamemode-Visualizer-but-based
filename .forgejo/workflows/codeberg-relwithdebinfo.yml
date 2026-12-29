@@ -48,6 +48,9 @@ jobs:
           export-symbols: true
           export-pdb: true
           combine: true
+          sdk: v5.11.2
+          cli: v3.9.0
+          configure-args: '-DSKIP_BUILDING_CODEGEN=OFF'
           target: ${{ matrix.config.target }}
 
   package:
