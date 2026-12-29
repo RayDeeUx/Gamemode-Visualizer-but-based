@@ -36,11 +36,11 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          sdk: v5.11.2
-          cli: v3.9.0
+          sdk: v6.0.0
+          cli: v4.0.2
           configure-args: '-DSKIP_BUILDING_CODEGEN=OFF'
           bindings: RayDeeUx/bindings
-          bindings-ref: "073aea4ccb72fcc8b15d181072461556682b8bf4"
+          bindings-ref: "761093ae54525edd1ffb291e393fd7e91cacea79"
           combine: true
           target: ${{ matrix.config.target }}
 
